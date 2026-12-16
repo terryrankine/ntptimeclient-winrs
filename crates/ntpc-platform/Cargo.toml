@@ -20,7 +20,7 @@ thiserror.workspace = true
 # would be easy to get wrong. Windows only, so the crate still builds on the
 # Linux fuzz job.
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.61", features = [
+windows-sys = { version = "0.101", features = [
     "Win32_Foundation",
     "Win32_NetworkManagement_Dhcp",
     "Win32_NetworkManagement_IpHelper",
@@ -43,7 +43,7 @@ windows-sys = { version = "0.61", features = [
 # Tests only: `DeviceIoControl` to turn a test directory into a junction.
 # Same crate, one more feature, so no new dependency.
 [target.'cfg(windows)'.dev-dependencies]
-windows-sys = { version = "0.61", features = ["Win32_System_IO"] }
+windows-sys = { version = "0.101", features = ["Win32_System_IO"] }
 
 # Cargo cannot combine `workspace = true` with overrides in one crate.
 # So this table repeats the workspace lints and changes only `unsafe_code`.
