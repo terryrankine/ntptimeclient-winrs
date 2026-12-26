@@ -601,11 +601,8 @@ impl ServiceControl for ScmControl {
         let run = RunState::from_raw(raw).ok_or(SvcError::UnknownState(raw))?;
         let raw_start = scm::start_type(&s).map_err(|e| os_err("config query", &e))?;
         // The delayed flag means something only for auto start (Learn).
-        let delayed = if raw_start == StartType::Automatic.to_raw().0 {
-            scm::delayed_auto_start(&s).map_err(|e| os_err("delayed start query", &e))?
-        } else {
-            false
-        };
+        let delayed = raw_start == StartType::Automatic.to_raw().0
+            && scm::delayed_auto_start(&s).map_err(|e| os_err("delayed start query", &e))?;
         let start = StartType::from_raw(raw_start, delayed)?;
         Ok(SvcState { run, start })
     }
