@@ -163,7 +163,7 @@ impl AdjustmentState {
     pub fn granularity_ppm(&self) -> Option<f64> {
         // As above, the increment is exact in f64.
         #[allow(clippy::cast_precision_loss)]
-        (self.increment != 0).then(|| 1e6 / self.increment as f64)
+        (self.increment != 0).then_some(1e6 / self.increment as f64)
     }
 
     /// True when the clock runs at the nominal rate. A start that finds this
